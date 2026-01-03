@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>SBA Checklista</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: #0078d7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .button:hover {
+            background: #005fa3;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>SBA Checklista</h1>
+
+<button class="button" onclick="showChecklist('grund')">SBA Grundchecklista</button>
+<button class="button" onclick="showChecklist('utrymning')">Utrymningskontroll</button>
+<button class="button" onclick="showChecklist('brandteknisk')">Brandteknisk Kontroll</button>
+
+<div id="output">Välj en checklista ovan.</div>
+
+<script>
+function showChecklist(type) {
+    let text = "";
+
+    if (type === "grund") {
+        text = `SBA – Grundläggande Checklista
+------------------------------------
+
+1. Organisation & Ansvar
+- Brandskyddsansvarig utsedd
+- Roller dokumenterade
+- Personal informerad
+
+2. Utbildning & Övning
+- Brandutbildning genomförd
+- Utrymningsövning senaste året
+- Introduktion för nyanställda
+
+3. Brandtekniska Installationer
+- Brandlarm testat
+- Släckutrustning kontrollerad
+- Nödljus fungerar
+
+4. Utrymningsvägar
+- Fria från hinder
+- Dörrar fungerar
+- Planer uppdaterade`;
+    }
+
+    if (type === "utrymning") {
+        text = `SBA – Utrymningskontroll
+------------------------
+
+1. Utrymningsvägar fria
+2. Dörrar öppningsbara
+3. Skyltar synliga
+4. Nödljus fungerar
+5. Samlingsplats tydligt markerad`;
+    }
+
+    if (type === "brandteknisk") {
+        text = `SBA – Brandteknisk Kontroll
+---------------------------
+
+1. Brandlarm testat
+2. Släckutrustning kontrollerad
+3. Branddörrar fungerar
+4. Ventilationsspjäll testade
+5. Sprinkler kontrollerad`;
+    }
+
+    document.getElementById("output").textContent = text;
+}
+</script>
+
+</body>
+</html>
